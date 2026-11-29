@@ -12,10 +12,9 @@
         /* * -12.5vh | from 320px to 3440px */
         /* --parallax-middle: calc(-1 * (0.031 * 100vw + 73.4306px)); */
 
-        --parallax-front: -50vh;
-        --parallax-middle: -12.5vh;
-
         --parallax-back: 50vh;
+        --parallax-middle: -12.5vh;
+        --parallax-front: -50vh;
     }
 }
 

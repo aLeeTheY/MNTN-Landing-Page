@@ -223,7 +223,7 @@
     }
 
     .intersection-image {
-        @apply will-change-[transform,translate,height];
+        @apply will-change-[transform,height];
         @apply object-cover object-[20%_0%] min-w-[120dvw] w-full motion-reduce:animate-none laptop:min-w-auto;
 
         animation-timeline: scroll(root block);
@@ -359,7 +359,7 @@
         @apply z-40 fixed inset-0 bg-black opacity-0 transition-[opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-none select-none;
 
         .menu-container.open ~ & {
-            @apply opacity-78;
+            @apply opacity-75;
         }
     }
 

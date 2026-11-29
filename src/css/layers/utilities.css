@@ -1,2 +1,13 @@
 /* * Tailwind "@layer utilities" styles */
 /* stylelint-disable nesting-selector-no-missing-scoping-root */
+
+@utility animation-like-hero-front-img {
+    @apply will-change-transform;
+
+    animation-timeline: scroll(root block);
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-range: 0 135dvh;
+
+    animation-name: parallax-front;
+}
