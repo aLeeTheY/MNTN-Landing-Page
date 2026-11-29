@@ -342,7 +342,7 @@
         @apply scroll-smooth scrollbar-thin;
 
         @apply will-change-[translate];
-        @apply fixed top-0 bottom-0 right-0 w-[clamp(255px,0.1672*100vw+183.7625px,355px)] z-50 grid grid-rows-[auto_1fr] pt-[clamp(40px,0.0161*100vw+33.1566px,64px)] pb-[clamp(40px,0.0535*100vw+17.1888px,120px)] bg-[#0B1D26] translate-x-full transition-[translate] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-y-auto;
+        @apply z-50 fixed top-0 bottom-0 right-0 w-[clamp(255px,0.1672*100vw+183.7625px,355px)] grid grid-rows-[auto_1fr] pt-[clamp(40px,0.0161*100vw+33.1566px,64px)] pb-[clamp(40px,0.0535*100vw+17.1888px,120px)] bg-[#0B1D26] translate-x-full transition-[translate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-y-auto;
 
         @apply laptop:hidden;
 
@@ -356,7 +356,7 @@
 
     .menu-fade {
         @apply will-change-[opacity];
-        @apply pointer-events-none select-none fixed inset-0 z-40 bg-black opacity-0 transition-[opacity] duration-300;
+        @apply z-40 fixed inset-0 bg-black opacity-0 transition-[opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] pointer-events-none select-none;
 
         .menu-container.open ~ & {
             @apply opacity-78;
