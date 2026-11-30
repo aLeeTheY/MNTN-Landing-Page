@@ -7,86 +7,12 @@
 {% set current_page__head_content = index.head %}
 
 {% block content %}
-    <section
-        id="hero"
-        class="relative pt-[clamp(100px,0.0669*100vw+71.4859px,200px)] pb-[clamp(620px,0.1282*100vw+565.3846px,750px)] min-h-[max(calc(110dvh-clamp(40px,0.0161*100vw+33.1566px,64px)-30px),1024px)] laptop-xl:pb-[clamp(750px,0.7307*100vw-302.9228px,1100px)] desktop:pb-976"
-        data-beasties-container>
-        <div class="wrapper flex justify-center">
-            <nav
-                class="wrapper hidden fixed left-0 right-0 top-1/2 -translate-y-1/2 z-10 pointer-events-none laptop:flex laptop:items-center laptop:justify-between">
-                <!-- * left panel | social --->
-                <div
-                    class="pointer-events-auto flex flex-col justify-center gap-y-24"
-                    data-aos="fade-right"
-                    data-aos-delay="150"
-                    data-aos-duration="2500"
-                    data-aos-easing="ease-out-cubic"
-                    data-aos-once="true">
-                    <p class="hero-fixed-paragraph hero-fixed-paragraph--vertical">Follow us</p>
-
-                    <a href="https://www.instagram.com/">
-                        <svg width="24" height="24" aria-hidden="true">
-                            <use href="@icons/social/instagram.svg"></use>
-                            <span class="sr-only">We on Instagram</span>
-                        </svg>
-                    </a>
-
-                    <a href="https://x.com/">
-                        <svg width="24" height="24" aria-hidden="true">
-                            <use href="@icons/social/twitter.svg"></use>
-                            <span class="sr-only">We on Twitter</span>
-                        </svg>
-                    </a>
-                </div>
-
-                <!-- * right panel | scrollspy --->
-                <div
-                    id="scrollspy-desktop"
-                    class="pointer-events-auto scrollspy"
-                    data-aos="fade-left"
-                    data-aos-delay="150"
-                    data-aos-duration="2500"
-                    data-aos-easing="ease-out-cubic"
-                    data-aos-once="true">
-                    <ul class="flex flex-col items-end gap-y-40 scrollspy__list">
-                        <li class="scrollspy__item"><a class="hero-fixed-paragraph scrollspy__link" href="#back-to-top">Start</a></li>
-                        <li class="scrollspy__item"><a class="hero-fixed-paragraph scrollspy__link" href="#step-01">01</a></li>
-                        <li class="scrollspy__item"><a class="hero-fixed-paragraph scrollspy__link" href="#step-02">02</a></li>
-                        <li class="scrollspy__item"><a class="hero-fixed-paragraph scrollspy__link" href="#step-03">03</a></li>
-                    </ul>
-                </div>
-            </nav>
-
-            <div
-                class="flex flex-col gap-y-[clamp(24px,0.0089*100vw+14.838px,32px)] animation-like-hero-front-img"
-                data-aos="fade-right"
-                data-aos-delay="150"
-                data-aos-duration="2500"
-                data-aos-easing="ease-out-cubic"
-                data-aos-once="true">
-                <h4>A Hiking guide</h4>
-                <h1>Be prepared for the Mountains and beyond!</h1>
-
-                <a class="goto-btn goto-btn--hero-variant" href="#steps">
-                    <span>scroll down</span>
-
-                    <span class="svg-wrap">
-                        <svg width="10" height="16" aria-hidden="true">
-                            <use href="@icons/other/arrow.svg"></use>
-                            <span class="sr-only">Go to steps...</span>
-                        </svg>
-                    </span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section id="steps" class="mt-[clamp(-99px,-0.0442*100vw-14.1807px,-33px)] py-[clamp(120px,0.0535*100vw+97.1888px,200px)] desktop:mt-0">
+    <section id="steps" class="py-[clamp(120px,0.0535*100vw+97.1888px,200px)]">
         <ol class="wrapper wrapper--limited flex flex-col gap-y-[clamp(120px,0.0535*100vw+97.1888px,200px)]">
             <li id="step-01" class="step">
                 <div
                     class="flex flex-col gap-y-[clamp(24px,0.0034*100vw+20.5642px,27px)] ml-[clamp(24px,0.0843*100vw-11.9277px,150px)] desktop:max-w-632">
-                    <h4><span>Get Started</span></h4>
+                    <p class="eyebrow"><span>Get Started</span></p>
                     <h2 data-number="01">What level of hiker are you?</h2>
 
                     <p>
@@ -95,13 +21,11 @@
                         Hiker. What type of hiker are you – novice, moderate, advanced moderate, expert, or expert backpacker?
                     </p>
 
-                    <a class="goto-btn" href="#!">
+                    <a class="goto-btn" href="#!" aria-label="Read more about get started...">
                         <span>read more</span>
-
                         <span class="svg-wrap">
                             <svg width="10" height="16" aria-hidden="true">
                                 <use href="@icons/other/arrow.svg"></use>
-                                <span class="sr-only">Read more about get started...</span>
                             </svg>
                         </span>
                     </a>
@@ -116,7 +40,7 @@
             <li id="step-02" class="step step--reverse">
                 <div
                     class="flex flex-col gap-y-[clamp(24px,0.0034*100vw+20.5642px,27px)] ml-[clamp(24px,0.0843*100vw-11.9277px,150px)] desktop:max-w-632">
-                    <h4><span>Hiking Essentials</span></h4>
+                    <p class="eyebrow"><span>Hiking Essentials</span></p>
                     <h2 data-number="02">Picking the right Hiking Gear!</h2>
 
                     <p>
@@ -125,13 +49,11 @@
                         regular clothes, which will get heavy and chafe wif they get sweaty or wet.
                     </p>
 
-                    <a class="goto-btn" href="#!">
+                    <a class="goto-btn" href="#!" aria-label="Read more about hiking essentials...">
                         <span>read more</span>
-
                         <span class="svg-wrap">
                             <svg width="10" height="16" aria-hidden="true">
                                 <use href="@icons/other/arrow.svg"></use>
-                                <span class="sr-only">Read more about hiking essentials...</span>
                             </svg>
                         </span>
                     </a>
@@ -146,7 +68,7 @@
             <li id="step-03" class="step">
                 <div
                     class="flex flex-col gap-y-[clamp(24px,0.0034*100vw+20.5642px,27px)] ml-[clamp(24px,0.0843*100vw-11.9277px,150px)] desktop:max-w-632">
-                    <h4><span>Where You Go Is The Key</span></h4>
+                    <p class="eyebrow"><span>Where You Go Is The Key</span></p>
                     <h2 data-number="03">Understand Your Map & Timing</h2>
 
                     <p>
@@ -155,13 +77,11 @@
                         example, I’ll read the guide and know that say, in a mile, I make a right turn at the junction..
                     </p>
 
-                    <a class="goto-btn" href="#!">
+                    <a class="goto-btn" href="#!" aria-label="Read more about where you go is the key...">
                         <span>read more</span>
-
                         <span class="svg-wrap">
                             <svg width="10" height="16" aria-hidden="true">
                                 <use href="@icons/other/arrow.svg"></use>
-                                <span class="sr-only">Read more about where you go is the key...</span>
                             </svg>
                         </span>
                     </a>

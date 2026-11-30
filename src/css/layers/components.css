@@ -66,31 +66,6 @@
         @apply text-left text-[#FBD784] text-[clamp(18px,0.004*100vw+16.2892px,24px)] font-[Gilroy,sans-serif] font-bold tracking-normal leading-[1.33em] text-nowrap;
     }
 
-    h4 {
-        @apply flex items-center gap-x-32 text-left text-[#FBD784] text-[clamp(14px,0.0027*100vw+12.8594px,18px)] font-[Gilroy,sans-serif] font-extrabold tracking-[0.33em] leading-[1.66em] uppercase;
-        @apply tablet:leading-none;
-
-        &::before {
-            @apply content-[''] w-[4em] h-2 bg-[#FBD784];
-        }
-
-        .step & {
-            & span {
-                @apply will-change-[translate];
-                @apply -translate-x-[calc(4em*(1-(0.8586*var(--rubber-plug)+0.1414)))];
-
-                @apply motion-reduce:translate-x-0;
-            }
-
-            &::before {
-                @apply will-change-[scale];
-                @apply origin-left scale-x-[calc(0.8586*var(--rubber-plug)+0.1414)];
-
-                @apply motion-reduce:scale-x-[1];
-            }
-        }
-    }
-
     p,
     a {
         @apply text-left text-white text-[clamp(14px,0.0027*100vw+12.8594px,18px)] font-[Gilroy,sans-serif] font-bold tracking-normal;
@@ -126,6 +101,33 @@
             @apply desktop:translate-y-[calc(-202.0202px*var(--rubber-plug)+202.0202px)];
 
             @apply motion-reduce:translate-y-0;
+        }
+    }
+
+    .eyebrow {
+        @apply flex items-center gap-x-32 text-left text-[#FBD784] text-[clamp(14px,0.0027*100vw+12.8594px,18px)] font-[Gilroy,sans-serif] font-extrabold tracking-[0.33em] leading-[1.66em] uppercase;
+        @apply tablet:leading-none;
+
+        &::before {
+            @apply content-[''] w-[4em] h-2 bg-[#FBD784];
+        }
+
+        .step & {
+            @apply translate-y-0;
+
+            & span {
+                @apply will-change-[translate];
+                @apply -translate-x-[calc(4em*(1-(0.8586*var(--rubber-plug)+0.1414)))];
+
+                @apply motion-reduce:translate-x-0;
+            }
+
+            &::before {
+                @apply will-change-[scale];
+                @apply origin-left scale-x-[calc(0.8586*var(--rubber-plug)+0.1414)];
+
+                @apply motion-reduce:scale-x-[1];
+            }
         }
     }
 
@@ -177,17 +179,21 @@
 
     /* ! --- INTERSECTION ELEMENTS
        ! ------------------------- */
-    .intersection-images-container-wrapper {
-        @apply -z-1 isolate absolute top-0 left-0 right-0;
+    .intersection-images-global-container {
+        @apply z-10 isolate relative;
 
         &::after {
             /* ? фикс неточной обрезки overflow-hidden | оставалась полоса картинки снизу */
-            @apply content-[''] z-10 absolute top-0 inset-x-0 -bottom-2 bg-linear-to-t from-[#0B1D26] to-transparent from-[3.88%] to-[29.23%];
+            @apply content-[''] z-10 absolute top-0 inset-x-0 -bottom-2 bg-linear-to-t from-[#0B1D26] to-transparent from-[0%] to-[30%];
         }
     }
 
     .intersection-images-container {
-        @apply z-0 isolate relative grid overflow-hidden;
+        @apply relative isolate grid overflow-hidden;
+    }
+
+    .intersection-images__content-container {
+        @apply z-100 absolute inset-0 pt-[clamp(40px,0.0161*100vw+33.1566px,64px)];
     }
 
     .intersection-image-wrapper,
@@ -236,19 +242,19 @@
 
             @apply h-[calc((100%-1*var(--parallax-front))+clamp(55vw,-0.0105*100vw+430.4842px,100vw))];
             /* @apply -bottom-[calc((-1*var(--parallax-front))+clamp(55vw,-0.0105*100vw+430.4842px,100vw))]; */
-            @apply -translate-y-[clamp(55vw,-0.0105*100vw+430.4842px,100vw)];
+            @apply -translate-y-[min(clamp(55vw,-0.0105*100vw+430.4842px,100vw),70dvh)];
 
             @apply tablet:h-[calc((100%-1*var(--parallax-front))+clamp(27.5vw,-0.5522*100vw+847.0086px,55vw))];
             /* @apply tablet:-bottom-[calc((-1*var(--parallax-front))+clamp(27.5vw,-0.5522*100vw+847.0086px,55vw))]; */
-            @apply tablet:-translate-y-[clamp(27.5vw,-0.5522*100vw+847.0086px,55vw)];
+            @apply tablet:-translate-y-[min(clamp(27.5vw,-0.5522*100vw+847.0086px,55vw),60dvh)];
 
             @apply laptop:h-[calc((100%-1*var(--parallax-front))+clamp(20vw,0.1141*100vw+164.9162px,27.5vw))];
             /* @apply laptop:-bottom-[calc((-1*var(--parallax-front))+clamp(20vw,0.1141*100vw+164.9162px,27.5vw))]; */
-            @apply laptop:-translate-y-[clamp(20vw,0.1141*100vw+164.9162px,27.5vw)];
+            @apply laptop:-translate-y-[min(clamp(20vw,0.1141*100vw+164.9162px,27.5vw),45dvh)];
 
             @apply desktop:h-[calc((100%-1*var(--parallax-front))+20vw)];
             /* @apply desktop:-bottom-[calc((-1*var(--parallax-front))+20vw)]; */
-            @apply desktop:-translate-y-[20vw];
+            @apply desktop:-translate-y-[min(20vw,50dvh)];
 
             animation-name: parallax-front;
         }

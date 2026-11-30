@@ -1,0 +1,31 @@
+<!-- Built with love by aLeeTheY | https://github.com/aLeeTheY -->
+<!doctype html>
+
+<!-- ? Django load static & widget_tweaks --->
+<!-- ! STRONGLY AFTER <!doctype html> !!! --->
+{% if is_django_build %}
+    {% raw %}
+        {% load static %}
+        {% load widget_tweaks %}
+    {% endraw %}
+{% endif %}
+
+<html class="nojs" lang="{{ i18n.current.htmlLang }}">
+    {% include "service/head.njk" %}
+    <body {% if current_page__page_name == 'index' %}id="back-to-top"{% endif %} class="pb-[clamp(40px,0.0535*100vw+17.1888px,120px)]">
+        <!-- * Preload scripts | Moved to 'head' --->
+        {# {% include "service/scripts__preload.njk" %} #}
+
+        <!-- * Cookie consent0.0089x + 14.838 --->
+        {% include "components/cookie_consent.njk" %}
+
+        <!-- ! Page content START --->
+        {% include "common/header.njk" %}
+        <main id="page-content">{% block content %}{% endblock %}</main>
+        {% include "common/footer.njk" %}
+        <!-- ! Page content END --->
+
+        <!-- * Postload scripts --->
+        {% include "service/scripts__postload.njk" %}
+    </body>
+</html>
