@@ -189,7 +189,7 @@
     }
 
     .intersection-images-container {
-        @apply relative isolate grid overflow-hidden;
+        @apply relative isolate grid overflow-hidden bg-linear-to-b from-[#768A92] to-[#f9f9f9];
     }
 
     .intersection-images__content-container {
@@ -274,7 +274,7 @@
         }
 
         &.intersection-image--layer-back {
-            @apply relative h-full min-h-[max(110dvh,1024px)] max-h-1690;
+            @apply relative h-full min-h-[max(110dvh,1024px)] max-h-1690 bg-[#f9f9f9];
             @apply -top-[12.5dvh]; /* ? компенсация параллакса */
 
             /* -top-[clamp(72px,0.215*100vw-19.5886px,720px)] */
