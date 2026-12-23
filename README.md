@@ -48,8 +48,8 @@
         <li>
           <a href="#showcase">🎬 Showcase</a>
           <ul>
-            <li><a href="#website-walkthrough">🖥️📱 Website Walkthrough</a></li>
-            <li><a href="#fluid-design-demo">💧 Fluid Design Demo</a></li>
+            <li><a href="#website-walkthrough">🖥️📱 Website Walkthrough (Desktop + Mobile)</a></li>
+            <li><a href="#fluid-design-demo">💧 Fluid Design Demo (DevTools Stretch Test)</a></li>
             <li><a href="#scroll-driven-anim-demo">🖱️ Scroll-Driven Animation Demo</a></li>
           </ul>
         </li>
@@ -82,7 +82,7 @@
 
 ## ℹ️ About the Project <span id="about-the-project"></span>
 
-The goal of this project is to develop a single-page responsive website about mountain travel. The main focus is on honing layout skills (including fluid design principles), learning scrollspy navigation, scroll-driven animations, and creating a multi-layer parallax on the first screen.
+The goal of this project is to develop a single-page responsive website about mountain travel. The main focus is on honing layout skills (including building responsiveness based on fluid-design principles), learning scrollspy navigation, scroll-driven animations, and creating a multi-layer parallax on the first screen.
 
 > [!NOTE]
 > The frontend is built on a custom Gulp setup. Its documentation is available in the repository:
@@ -150,9 +150,9 @@ Below are the **Google Lighthouse** benchmark results for the desktop and mobile
 
 <div align="center">
 
-|                          🖥️ Desktop Version                          |                         📱 Mobile Version                          |
-| :------------------------------------------------------------------: | :----------------------------------------------------------------: |
-| ![Lighthouse Desktop](docs/assets/benchmark/lighthouse__desktop.png) | ![Lighthouse Mobile](docs/assets/benchmark/lighthouse__mobile.png) |
+|                                 🖥️ Desktop Version                                  |                                 📱 Mobile Version                                 |
+| :---------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------: |
+| ![Lighthouse Desktop: 93/100/96/100](docs/assets/benchmark/lighthouse__desktop.png) | ![Lighthouse Mobile: 84/100/96/100](docs/assets/benchmark/lighthouse__mobile.png) |
 
 </div>
 
@@ -169,7 +169,7 @@ _For convenience, all information is divided into categories._
 <summary>🎨 Frontend</summary>
 
 - [![Nunjucks][Nunjucks-logo]][Nunjucks-url] <sup>— component-based templating engine for modular HTML page assembly</sup>
-- [![Tailwind CSS][TailwindCSS-logo]][TailwindCSS-url] <sup>— utility-first CSS framework for interface styling</sup>
+- [![Tailwind CSS][TailwindCSS-logo]][TailwindCSS-url] <sup>— CSS framework for interface styling</sup>
 - [![TypeScript][TypeScript-logo]][TypeScript-url] <sup>— strictly typed language for client-side logic development</sup>
 
 </details>
@@ -177,7 +177,7 @@ _For convenience, all information is divided into categories._
 <details>
 <summary>📦 Build</summary>
 
-- [![Node.js][NodeJS-logo]][NodeJS-url] <sup>— runtime environment for JavaScript packages</sup>
+- [![Node.js][NodeJS-logo]][NodeJS-url] <sup>— runtime environment for JavaScript</sup>
   - [![npm][npm-logo]][npm-url] <sup>— JavaScript package manager and dependency management</sup>
 - [![Gulp 5][Gulp-logo]][Gulp-url] <sup>— task runner and build pipeline orchestrator</sup>
   - **Packages integrated into Gulp:**
@@ -185,7 +185,7 @@ _For convenience, all information is divided into categories._
     - [![PostCSS][PostCSS-logo]][PostCSS-url] <sup>— CSS post-processing and optimization</sup>
     - [![SVGO][SVGO-logo]][SVGO-url] <sup>— vector image processing and SVG sprite generation</sup>
     - [![eleventy-img][eleventy-img-logo]][eleventy-img-url] <sup>— 11ty package for generating <code encoded-by-transform-md="true">&lt;picture&gt;</code>/<code encoded-by-transform-md="true">&lt;source&gt;</code> tags with width descriptors and fallback formats (avif -> webp -> png)</sup>
-    - [![Sharp][sharp-logo]][sharp-url] <sup>— raster image processing and compression, AVIF and WebP format generation (works under the hood of <code encoded-by-transform-md="true">11ty@eleventy&#8209;img</code>)</sup>
+    - [![Sharp][sharp-logo]][sharp-url] <sup>— raster image processing and compression, AVIF and WebP format generation (works under the hood of <code encoded-by-transform-md="true">@11ty/eleventy&#8209;img</code>)</sup>
   - **External CLI tools (automatically invoked via Gulp):**
     - [![FFmpeg][ffmpeg-logo]][ffmpeg-url] <sup>— audio and video asset processing, WebM format generation during the build</sup>
     - [![Foundry Tools CLI][FoundryToolsCLI-logo]][FoundryToolsCLI-url] <sup>— conversion of source OTF/TTF fonts to WOFF and WOFF2 formats</sup>
@@ -547,7 +547,7 @@ After completing the "[**Quick Start**](#quick-start)" step, the website will be
 ## 🧠 Development Challenges <span id="development-challenges"></span>
 
 - **Multi-layer parallax creation:** on different devices with varying screen widths, images shift, sometimes overlapping text, and sometimes becoming completely invisible. Therefore, a complex compensation mechanism was configured for each breakpoint using <code encoded-by-transform-md="true">clamp()</code> formulas and offset constraints via <code encoded-by-transform-md="true">min()</code>. This allowed achieving correct display of the first screen across most resolutions from 425 to 1920 pixels and beyond.
-- **Integrating the 11ty@eleventy-img library:** since ready-made solutions already exist and are tested, it was decided to use the 11ty@eleventy-img library and abandon the custom <code encoded-by-transform-md="true">html&#8209;img2picture&#8209;transformer.js</code> transformer and <code encoded-by-transform-md="true">images.js</code> processing file. Thus, a PostHTML plugin was developed using the eleventy-img library to convert <code encoded-by-transform-md="true">&lt;img&gt;</code> tags into <code encoded-by-transform-md="true">&lt;picture&gt;</code>/<code encoded-by-transform-md="true">&lt;source&gt;</code> tags with configured width descriptors. The library (eleventy-img) also additionally generates images in avif, webp, and png formats for these descriptors and fallbacks via the built-in Sharp module.
+- **Integrating the <code encoded-by-transform-md="true">@11ty/eleventy&#8209;img</code> library:** since ready-made solutions already exist and are tested, it was decided to use the <code encoded-by-transform-md="true">@11ty/eleventy&#8209;img</code> library and abandon the custom <code encoded-by-transform-md="true">html&#8209;img2picture&#8209;transformer.js</code> transformer and <code encoded-by-transform-md="true">images.js</code> processing file. Thus, a PostHTML plugin was developed using the eleventy-img library to convert <code encoded-by-transform-md="true">&lt;img&gt;</code> tags into <code encoded-by-transform-md="true">&lt;picture&gt;</code>/<code encoded-by-transform-md="true">&lt;source&gt;</code> tags with configured width descriptors. The library (eleventy-img) also additionally generates images in avif, webp, and png formats for these descriptors and fallbacks via the built-in Sharp module.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -569,7 +569,7 @@ After completing the "[**Quick Start**](#quick-start)" step, the website will be
 ## 🗺️ Roadmap <span id="roadmap"></span>
 
 - [x] Initial DOM structure development and basic responsiveness for different devices based on Fluid Design principles.
-- [x] Integration of the 11ty@eleventy-img library into the Gulp pipeline to generate images and <code encoded-by-transform-md="true">&lt;picture&gt;</code>/<code encoded-by-transform-md="true">&lt;source&gt;</code> tags that respond to device DPR changes and screen width (this approach loads images more economically).
+- [x] Integration of the <code encoded-by-transform-md="true">@11ty/eleventy&#8209;img</code> library into the Gulp pipeline to generate images and <code encoded-by-transform-md="true">&lt;picture&gt;</code>/<code encoded-by-transform-md="true">&lt;source&gt;</code> tags that respond to device DPR changes and screen width (this approach loads images more economically).
 - [x] Multi-layer parallax setup in the <code encoded-by-transform-md="true">#hero</code> section.
 - [x] Implementation of the snowfall effect (<code encoded-by-transform-md="true">#snow</code>) in the <code encoded-by-transform-md="true">#hero</code> section.
 - [x] Writing the logic for the mobile menu and scrollspy navigation in TypeScript.

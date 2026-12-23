@@ -48,8 +48,8 @@
         <li>
           <a href="#showcase">🎬 Демонстрация работы</a>
           <ul>
-            <li><a href="#website-walkthrough">🖥️📱 Обзор лендинга</a></li>
-            <li><a href="#fluid-design-demo">💧 Демонстрация fluid-адаптива</a></li>
+            <li><a href="#website-walkthrough">🖥️📱 Обзор лендинга (Desktop + Mobile)</a></li>
+            <li><a href="#fluid-design-demo">💧 Демонстрация fluid-адаптива (DevTools Stretch Test)</a></li>
             <li><a href="#scroll-driven-anim-demo">🖱️ Демонстрация scroll-driven анимации</a></li>
           </ul>
         </li>
@@ -150,9 +150,9 @@
 
 <div align="center">
 
-|                          🖥️ Desktop Version                          |                         📱 Mobile Version                          |
-| :------------------------------------------------------------------: | :----------------------------------------------------------------: |
-| ![Lighthouse Desktop](docs/assets/benchmark/lighthouse__desktop.png) | ![Lighthouse Mobile](docs/assets/benchmark/lighthouse__mobile.png) |
+|                                 🖥️ Desktop Version                                  |                                 📱 Mobile Version                                 |
+| :---------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------: |
+| ![Lighthouse Desktop: 93/100/96/100](docs/assets/benchmark/lighthouse__desktop.png) | ![Lighthouse Mobile: 84/100/96/100](docs/assets/benchmark/lighthouse__mobile.png) |
 
 </div>
 
@@ -210,7 +210,7 @@ _Для удобства вся информация разбита по кат�
     - [![PostCSS][PostCSS-logo]][PostCSS-url] <sup>— постобработка и оптимизация CSS-стилей</sup>
     - [![SVGO][SVGO-logo]][SVGO-url] <sup>— обработка векторных изображений и создание SVG-спрайтов</sup>
     - [![eleventy-img][eleventy-img-logo]][eleventy-img-url] <sup>— пакет от 11ty для генерации тегов <code encoded-by-transform-md="true">&lt;picture&gt;</code>/<code encoded-by-transform-md="true">&lt;source&gt;</code> с дескрипторами ширины и резервными форматами (avif -> webp -> png)</sup>
-    - [![Sharp][sharp-logo]][sharp-url] <sup>— обработка и сжатие растровых изображений, генерация форматов AVIF и WebP (работает под капотом <code encoded-by-transform-md="true">11ty@eleventy&#8209;img</code>)</sup>
+    - [![Sharp][sharp-logo]][sharp-url] <sup>— обработка и сжатие растровых изображений, генерация форматов AVIF и WebP (работает под капотом <code encoded-by-transform-md="true">@11ty/eleventy&#8209;img</code>)</sup>
   - **Внешние CLI-инструменты (автоматический вызов через Gulp):**
     - [![FFmpeg][ffmpeg-logo]][ffmpeg-url] <sup>— обработка аудио- и видеофайлов, генерация формата WebM в процессе сборки</sup>
     - [![Foundry Tools CLI][FoundryToolsCLI-logo]][FoundryToolsCLI-url] <sup>— конвертация исходных шрифтов OTF/TTF в форматы WOFF и WOFF2</sup>
@@ -572,7 +572,7 @@ npm run gh-pages
 ## 🧠 Сложности при разработке <span id="development-challenges"></span>
 
 - **Создание многослойного параллакса:** на разных устройствах при различной ширине экрана изображения смещаются, иногда наезжают на текст, а иногда становятся вовсе не видны. Поэтому был настроен сложный механизм компенсации для каждой контрольной точки с математическими формулами <code encoded-by-transform-md="true">clamp()</code> и ограничителями смещения через <code encoded-by-transform-md="true">min()</code>. Это позволило добиться корректного отображения первого экрана на большинстве разрешений от 425 до 1920 пикселей и более.
-- **Интеграция библиотеки 11ty@eleventy-img:** так как готовые решения уже существуют и протестированы, было принято решение использовать библиотеку 11ty@eleventy-img и отказаться от собственного трансформера <code encoded-by-transform-md="true">html&#8209;img2picture&#8209;transformer.js</code> и файла обработки изображений <code encoded-by-transform-md="true">images.js</code>. Таким образом, был разработан плагин для PostHTML, использующий библиотеку eleventy-img для преобразования тегов <code encoded-by-transform-md="true">&lt;img&gt;</code> в теги <code encoded-by-transform-md="true">&lt;picture&gt;</code>/<code encoded-by-transform-md="true">&lt;source&gt;</code> с настроенными дескрипторами ширины. Библиотека (eleventy-img) также дополнительно генерирует изображения в форматах avif, webp и png для этих дескрипторов и резервных вариантов через встроенный модуль Sharp.
+- **Интеграция библиотеки <code encoded-by-transform-md="true">@11ty/eleventy&#8209;img</code>:** так как готовые решения уже существуют и протестированы, было принято решение использовать библиотеку <code encoded-by-transform-md="true">@11ty/eleventy&#8209;img</code> и отказаться от собственного трансформера <code encoded-by-transform-md="true">html&#8209;img2picture&#8209;transformer.js</code> и файла обработки изображений <code encoded-by-transform-md="true">images.js</code>. Таким образом, был разработан плагин для PostHTML, использующий библиотеку eleventy-img для преобразования тегов <code encoded-by-transform-md="true">&lt;img&gt;</code> в теги <code encoded-by-transform-md="true">&lt;picture&gt;</code>/<code encoded-by-transform-md="true">&lt;source&gt;</code> с настроенными дескрипторами ширины. Библиотека (eleventy-img) также дополнительно генерирует изображения в форматах avif, webp и png для этих дескрипторов и резервных вариантов через встроенный модуль Sharp.
 
 <p align="right">(<a href="#readme-top">наверх</a>)</p>
 
@@ -594,7 +594,7 @@ npm run gh-pages
 ## 🗺️ Дорожная карта <span id="roadmap"></span>
 
 - [x] Разработка первичной структуры DOM и базовой адаптивности под разные устройства по принципам Fluid Design.
-- [x] Интеграция библиотеки 11ty@eleventy-img в Gulp пайплайн для генерации картинок и тегов <code encoded-by-transform-md="true">&lt;picture&gt;</code>/<code encoded-by-transform-md="true">&lt;source&gt;</code>, которые реагируют на изменения DPR устройства и его ширины экрана (такой подход загружает изображения более экономично).
+- [x] Интеграция библиотеки <code encoded-by-transform-md="true">@11ty/eleventy&#8209;img</code> в Gulp пайплайн для генерации картинок и тегов <code encoded-by-transform-md="true">&lt;picture&gt;</code>/<code encoded-by-transform-md="true">&lt;source&gt;</code>, которые реагируют на изменения DPR устройства и его ширины экрана (такой подход загружает изображения более экономично).
 - [x] Настройка многослойного параллакса в секции <code encoded-by-transform-md="true">#hero</code>.
 - [x] Реализация эффекта снегопада (<code encoded-by-transform-md="true">#snow</code>) в секции <code encoded-by-transform-md="true">#hero</code>.
 - [x] Написание логики мобильного меню и навигации с отслеживанием прокрутки (scrollspy) на TypeScript.
